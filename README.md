@@ -32,8 +32,8 @@ A aplicação usa um adaptador por gateway (`src/gateway/`), então também há 
 Pré-requisito: **Node.js 22.13 ou superior**.
 
 ```bash
-git clone <URL-DESTE-REPOSITORIO>
-cd loja-pix
+git clone https://github.com/BrenoSilveiraLeal/loja-pix-pagsmile.git
+cd loja-pix-pagsmile
 npm install
 cp .env.example .env     # edite se for usar o sandbox real
 npm start                # http://localhost:3000
