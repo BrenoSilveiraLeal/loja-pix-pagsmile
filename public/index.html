@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja Pix — pagamento em sandbox</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Loja Pix</h1>
+    <span id="mode-badge" class="badge" hidden></span>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="products-title">
+      <h2 id="products-title">1. Escolha um produto</h2>
+      <div id="products" class="products" role="radiogroup" aria-label="Produtos"></div>
+    </section>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">2. Seus dados</h2>
+      <form id="checkout-form" novalidate>
+        <label>Nome completo
+          <input name="name" autocomplete="name" maxlength="80" required>
+          <small class="error" data-error-for="name"></small>
+        </label>
+        <label>E-mail
+          <input name="email" type="email" autocomplete="email" maxlength="120" required>
+          <small class="error" data-error-for="email"></small>
+        </label>
+        <label>CPF
+          <input name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" required>
+          <small class="error" data-error-for="cpf"></small>
+        </label>
+        <small class="error" data-error-for="productId"></small>
+        <button id="submit-btn" type="submit" class="primary">Gerar Pix</button>
+        <p id="form-error" class="alert" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="payment-card" class="card" aria-live="polite" hidden>
+      <h2>3. Pagamento</h2>
+      <div class="status-row">
+        <span id="status-badge" class="badge"></span>
+        <span id="payment-summary"></span>
+      </div>
+      <div id="pix-box" class="pix-box">
+        <img id="qr-img" alt="QR Code Pix" width="220" height="220" hidden>
+        <label>Pix copia e cola
+          <textarea id="pix-code" readonly rows="3"></textarea>
+        </label>
+        <button id="copy-btn" type="button">Copiar código</button>
+        <a id="pay-link" class="link" target="_blank" rel="noopener noreferrer" hidden>Abrir página de pagamento</a>
+      </div>
+      <button id="simulate-btn" type="button" hidden>Simular pagamento aprovado (mock)</button>
+      <p id="payment-message" class="muted"></p>
+      <button id="new-btn" type="button" hidden>Fazer novo pedido</button>
+    </section>
+
+    <section class="card" aria-labelledby="history-title">
+      <h2 id="history-title">Histórico neste navegador</h2>
+      <ul id="history" class="history"></ul>
+      <p id="history-empty" class="muted">Nenhum pedido ainda.</p>
+    </section>
+  </main>
+
+  <footer class="footer">Ambiente de testes — nenhum dinheiro real é movimentado.</footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
